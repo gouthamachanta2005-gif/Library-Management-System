@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Books | LibraSys{% endblock %}{% block crumb %}Books{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COLLECTION</p><h1>Books</h1><p class="muted">Manage your library catalogue and available copies.</p></div><a class="button secondary" href="{{ url_for('export_csv') }}">↓ Export CSV</a></div>
+<div class="panel form-panel"><h2>Add a new book</h2><form class="form-grid" method="post" action="{{ url_for('add_book') }}"><input name="title" placeholder="Book title" required><input name="author" placeholder="Author" required><input name="category" placeholder="Category" required><input name="isbn" placeholder="ISBN (optional)"><input name="copies" type="number" min="1" value="1" required><button class="button" type="submit">Add book</button></form></div>
+<div class="panel"><div class="panel-heading"><div><h2>Book catalogue</h2><p class="muted">{{ books|length }} matching titles</p></div><form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search books..."><button class="button small">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>TITLE</th><th>AUTHOR</th><th>CATEGORY</th><th>ISBN</th><th>COPIES</th><th>ACTION</th></tr></thead><tbody>
+{% for book in books %}<tr><td class="primary-cell">{{ book.title }}</td><td>{{ book.author }}</td><td>{{ book.category }}</td><td>{{ book.isbn or '—' }}</td><td><b>{{ book.available_copies }}</b> / {{ book.total_copies }}</td><td><form method="post" action="{{ url_for('delete_book', book_id=book.id) }}" onsubmit="return confirm('Delete this book?')"><button class="link-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No books found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LibraSys{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">L</div><div><b>LibraSys</b><small>LIBRARY MANAGER</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+    <a class="nav-link" href="{{ url_for('books') }}">▤ <span>Books</span></a>
+    <a class="nav-link" href="{{ url_for('members') }}">♙ <span>Members</span></a>
+    <a class="nav-link" href="{{ url_for('issue_book') }}">＋ <span>Issue a book</span></a>
+    <a class="nav-link" href="{{ url_for('transactions') }}">↔ <span>Transactions</span></a>
+    <div class="nav-label second">ACADEMICS</div>
+    <a class="nav-link" href="{{ url_for('concepts') }}">⌘ <span>APP concepts</span></a>
+    <div class="sidebar-bottom"><div class="avatar">A</div><div><b>Administrator</b><small>Library staff</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="muted">LIBRARY MANAGEMENT /</span> <b>{% block crumb %}Overview{% endblock %}</b></div><div class="today">{{ today_label }}</div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer>LibraSys · Python Mini Project</footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+LibraSys - Python Library Management System
+Start command: python app.py
+Local URL: http://127.0.0.1:5000
+Install: pip install -r requirements.txt

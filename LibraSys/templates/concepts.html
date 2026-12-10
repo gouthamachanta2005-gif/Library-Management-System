@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}APP Concepts | LibraSys{% endblock %}{% block crumb %}APP concepts{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACADEMIC MODULE</p><h1>Python concepts lab</h1><p class="muted">Working examples of concepts from the APP laboratory syllabus.</p></div></div>
+<div class="concept-intro">These demonstrations run in Python when this page loads. The live library modules use classes, functions, exception handling, SQLite CRUD and CSV export as well.</div>
+<div class="concept-grid">{% for name, detail in results %}<div class="panel concept-card"><div class="concept-mark">PY</div><h2>{{ name }}</h2><p>{{ detail }}</p></div>{% endfor %}</div>
+{% endblock %}

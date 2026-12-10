@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Transactions | LibraSys{% endblock %}{% block crumb %}Transactions{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Transactions</h1><p class="muted">Track issued, returned and overdue books.</p></div><a class="button" href="{{ url_for('issue_book') }}">＋ Issue a book</a></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>BOOK</th><th>MEMBER</th><th>ISSUE DATE</th><th>DUE DATE</th><th>RETURN DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>
+{% for tx in transactions %}<tr><td class="primary-cell">{{ tx.title }}</td><td>{{ tx.member_name }}</td><td>{{ tx.issue_date }}</td><td>{{ tx.due_date }}</td><td>{{ tx.return_date or '—' }}</td><td>{% if tx.overdue %}<span class="pill overdue">Overdue</span>{% else %}<span class="pill {{ 'issued' if tx.status == 'Issued' else 'returned' }}">{{ tx.status }}</span>{% endif %}</td><td>{% if tx.status == 'Issued' %}<form method="post" action="{{ url_for('return_book', transaction_id=tx.id) }}"><button class="button small secondary">Return</button></form>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="7" class="empty">No transactions yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

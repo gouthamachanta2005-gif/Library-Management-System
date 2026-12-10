@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Issue a book | LibraSys{% endblock %}{% block crumb %}Issue a book{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Issue a book</h1><p class="muted">Select an available book and registered member.</p></div></div>
+<div class="panel narrow"><h2>New issue transaction</h2><form class="stack-form" method="post"><label>Book<select name="book_id" required><option value="">Choose a book</option>{% for b in books %}<option value="{{ b.id }}">{{ b.title }} — {{ b.available_copies }} available</option>{% endfor %}</select></label><label>Member<select name="member_id" required><option value="">Choose a member</option>{% for m in members %}<option value="{{ m.id }}">{{ m.name }} ({{ m.email }})</option>{% endfor %}</select></label><div class="note">The standard loan period is 14 days. The due date is calculated automatically.</div><button class="button">Confirm issue</button></form>{% if not books %}<p class="muted">No available books. Add books or process returns first.</p>{% endif %}{% if not members %}<p class="muted">Register at least one member before issuing a book.</p>{% endif %}</div>
+{% endblock %}

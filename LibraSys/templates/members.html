@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Members | LibraSys{% endblock %}{% block crumb %}Members{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">PEOPLE</p><h1>Library members</h1><p class="muted">Register readers and manage member records.</p></div></div>
+<div class="panel form-panel"><h2>Register a member</h2><form class="form-grid" method="post" action="{{ url_for('add_member') }}"><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email address" required><input name="phone" placeholder="Phone number"><button class="button" type="submit">Register member</button></form></div>
+<div class="panel"><div class="panel-heading"><div><h2>Member directory</h2><p class="muted">{{ members|length }} matching members</p></div><form class="search"><input name="q" value="{{ q }}" placeholder="Search members..."><button class="button small">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>ACTION</th></tr></thead><tbody>{% for m in members %}<tr><td class="primary-cell">{{ m.name }}</td><td>{{ m.email }}</td><td>{{ m.phone or '—' }}</td><td><form method="post" action="{{ url_for('delete_member', member_id=m.id) }}" onsubmit="return confirm('Delete this member?')"><button class="link-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="4" class="empty">No members registered yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
